@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>PupCircle</title>
+    <meta
+      name="description"
+      content="PupCircle helps dog owners find compatible dog friends and plan safer first meetups."
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#home" data-view-link="home">
+        <span>PC</span>
+        PupCircle
+      </a>
+      <nav aria-label="Primary navigation">
+        <button data-view-link="home">Home</button>
+        <button data-view-link="dashboard">Dashboard</button>
+        <button data-view-link="discover">Discover</button>
+        <button data-view-link="matches">Matches</button>
+        <button data-view-link="meetups">Meetups</button>
+        <button data-view-link="pitch">Pitch</button>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero view active" id="home">
+        <div class="hero-copy">
+          <p class="eyebrow">Lucky Logic Hackathon Demo</p>
+          <h1>PupCircle</h1>
+          <p>
+            A simple dog meetup app that helps owners find compatible dog friends
+            nearby and plan safer first introductions.
+          </p>
+          <div class="actions">
+            <button class="primary" data-view-link="discover">Find a Playmate</button>
+            <button class="secondary" data-view-link="dashboard">View Demo</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="page view" id="dashboard">
+        <div class="section-title">
+          <p class="eyebrow">Demo dashboard</p>
+          <h2>Welcome back, Avery.</h2>
+          <p>Select Luna, browse compatible dogs, like a match, and plan a meetup.</p>
+        </div>
+
+        <div class="grid three">
+          <article class="panel">
+            <h3>Your dog</h3>
+            <div class="mini-profile">
+              <img src="https://images.unsplash.com/photo-1552053831-71594a27632d?auto=format&fit=crop&w=500&q=80" alt="Golden retriever" />
+              <div>
+                <strong>Luna</strong>
+                <p>Golden Retriever · 3 years · medium energy</p>
+              </div>
+            </div>
+          </article>
+          <article class="panel">
+            <h3>Top recommendation</h3>
+            <p><strong>Max</strong> is an 86% match because both dogs enjoy fetch and structured walks.</p>
+          </article>
+          <article class="panel">
+            <h3>Upcoming meetup</h3>
+            <p>Parallel walk with Max at Salmon Bay Park, Saturday at 10:00 AM.</p>
+          </article>
+        </div>
+
+        <div class="split">
+          <article class="panel dark">
+            <h3>Before PupCircle</h3>
+            <p>Owners rely on random dog park luck, neighborhood texts, and social media posts.</p>
+          </article>
+          <article class="panel green">
+            <h3>After PupCircle</h3>
+            <p>Owners browse dog profiles, check compatibility, match, message, and schedule a safer first meetup.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="page view" id="discover">
+        <div class="section-title">
+          <p class="eyebrow">Discover Dogs</p>
+          <h2>One profile at a time.</h2>
+          <p>Active dog: <strong>Luna</strong>. Try liking Max or requesting a meetup.</p>
+        </div>
+
+        <div class="discover-layout">
+          <article class="dog-card" id="dogCard"></article>
+          <aside class="panel">
+            <h3>Why this match works</h3>
+            <ul id="reasonList"></ul>
+            <h3>Meetup safety notes</h3>
+            <ul id="cautionList"></ul>
+            <div class="actions stacked">
+              <button class="secondary" id="passButton">Pass</button>
+              <button class="primary" id="likeButton">Like</button>
+              <button class="secondary" id="meetupButton">Request Meetup</button>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="page view" id="matches">
+        <div class="section-title">
+          <p class="eyebrow">Matches</p>
+          <h2>Dogs Luna has matched with.</h2>
+        </div>
+        <div class="card-list" id="matchList"></div>
+      </section>
+
+      <section class="page view" id="meetups">
+        <div class="section-title">
+          <p class="eyebrow">Meetup Planner</p>
+          <h2>Plan a safe first meeting.</h2>
+        </div>
+
+        <form class="panel form" id="meetupForm">
+          <label>
+            Matched dog
+            <select id="meetupDog"></select>
+          </label>
+          <label>
+            Date
+            <input type="date" id="meetupDate" required />
+          </label>
+          <label>
+            Time
+            <input type="time" id="meetupTime" value="10:00" required />
+          </label>
+          <label>
+            Location
+            <input id="meetupLocation" value="Salmon Bay Park north path" required />
+          </label>
+          <label>
+            Meetup type
+            <select id="meetupType">
+              <option>Parallel walk</option>
+              <option>Training-friendly slow intro</option>
+              <option>Dog park</option>
+              <option>Patio / public space</option>
+            </select>
+          </label>
+          <label>
+            Message
+            <textarea id="meetupMessage">Want to start with a calm parallel walk and keep the first meeting low-pressure?</textarea>
+          </label>
+          <button class="primary" type="submit">Create Meetup</button>
+        </form>
+
+        <div class="card-list" id="meetupList"></div>
+      </section>
+
+      <section class="page view" id="pitch">
+        <div class="section-title">
+          <p class="eyebrow">Hackathon Pitch</p>
+          <h2>Problem, customer, and solution.</h2>
+        </div>
+
+        <div class="grid two">
+          <article class="panel">
+            <h3>Who has this problem?</h3>
+            <p>Dog owners with puppies, newly adopted dogs, shy dogs, high-energy dogs, senior dogs, or recent moves.</p>
+          </article>
+          <article class="panel">
+            <h3>What do they do today?</h3>
+            <p>They rely on dog parks, neighbors, Facebook groups, texts, or paid daycare.</p>
+          </article>
+          <article class="panel">
+            <h3>Why is it painful?</h3>
+            <p>Random dog interactions can be unpredictable, awkward, time-consuming, and unsafe.</p>
+          </article>
+          <article class="panel">
+            <h3>How does PupCircle help?</h3>
+            <p>Owners create dog profiles, browse compatible dogs, match intentionally, and schedule safer meetups.</p>
+          </article>
+          <article class="panel">
+            <h3>Differentiation</h3>
+            <p>PupCircle is dog-profile-first, compatibility-based, and meetup-oriented.</p>
+          </article>
+          <article class="panel">
+            <h3>Future upside</h3>
+            <p>Trainer verification, dog-friendly location partners, vaccination checks, and premium matching.</p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
